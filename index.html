@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>員工報名系統</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .success.show {
+            display: block;
+        }
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        .required {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 員工報名系統</h1>
+        <p class="subtitle">請填寫以下資料完成報名</p>
+        
+        <form id="signupForm">
+            <div class="form-group">
+                <label>姓名 <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+            </div>
+            
+            <div class="form-group">
+                <label>電郵 <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="example@company.com">
+            </div>
+            
+            <div class="form-group">
+                <label>電話 <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="請輸入電話號碼">
+            </div>
+            
+            <div class="form-group">
+                <label>部門</label>
+                <select id="department" name="department">
+                    <option value="">請選擇部門</option>
+                    <option value="技術部">技術部</option>
+                    <option value="市場部">市場部</option>
+                    <option value="銷售部">銷售部</option>
+                    <option value="人力資源">人力資源</option>
+                    <option value="財務部">財務部</option>
+                    <option value="運營部">運營部</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>職位</label>
+                <input type="text" id="position" name="position" placeholder="請輸入您的職位">
+            </div>
+            
+            <div class="form-group">
+                <label>備註</label>
+                <textarea id="notes" name="notes" placeholder="如有其他資料想提供，請在此填寫"></textarea>
+            </div>
+            
+            <button type="submit" class="btn">提交報名</button>
+        </form>
+        
+        <div class="success" id="successMessage">
+            <div class="success-icon">✅</div>
+            <h2>報名成功！</h2>
+            <p style="color: #666; margin-top: 10px;">我們已收到您的資料，謝謝！</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                department: document.getElementById('department').value,
+                position: document.getElementById('position').value,
+                notes: document.getElementById('notes').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            let submissions = JSON.parse(localStorage.getItem('employeeSignups') || '[]');
+            submissions.push(formData);
+            localStorage.setItem('employeeSignups', JSON.stringify(submissions));
+            
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            
+            console.log('報名資料:', formData);
+        });
+    </script>
+</body>
+</html>
